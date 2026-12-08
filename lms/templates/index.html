@@ -37,6 +37,9 @@ from openedx.core.djangolib.markup import HTML, Text
   body {
     line-height: 1.2 !important;
     box-sizing: border-box;
+    /* The full-width hero (#section-1) uses 100vw, which includes the scrollbar:
+       clip the few extra pixels instead of showing a horizontal scrollbar. */
+    overflow-x: clip;
   }
 
   /* GLOBAL */
@@ -71,6 +74,9 @@ from openedx.core.djangolib.markup import HTML, Text
     background-image: url("${static.url('images/landing.webp')}");
     background-size: cover;
     background-position: center;
+    /* Full width even though .content-wrapper is capped at 1600px. */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
     height: 80vh;
     justify-content: flex-end;
     padding-bottom: 100px;
@@ -99,7 +105,7 @@ from openedx.core.djangolib.markup import HTML, Text
   .home-page-1 .smaller-text {
     font-size: 1.4rem;
     margin-top: 8px;
-    color: var(--tertiary)
+    color: var(--tertiary);
     font-style: italic;
   }
   .home-page-2 {
